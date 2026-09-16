@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Personal academic portfolio">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paul-Edouard Sarlin</title>
+
+  <!-- Google Fonts: Inter for a clean sans-serif look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bulma CSS Framework -->
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <!-- FontAwesome for icons (optional, included just in case) -->
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./static/css/style.css">
+  
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <!-- Custom Script for interactivity -->
+  <script defer src="./static/js/main.js"></script>
+</head>
+<body>
+
+  <!-- ================= HEADER / PROFILE SECTION ================= -->
+  <section class="header-section">
+    <div class="custom-container">
+      <div class="layout-row">
+        
+        <!-- Left: Avatar -->
+        <div class="layout-left">
+          <!-- Thay tên file avatar.jpg bên dưới bằng tên ảnh thật của cậu sau khi copy vào mục static/images/ -->
+          <img class="profile-avatar" src="./static/images/avatar.png" alt="Profile Avatar" onerror="this.src='https://dummyimage.com/250x250/cccccc/ffffff.png&text=Avatar'">
+        </div>
+        
+        <!-- Right: Info -->
+        <div class="layout-right">
+          <h1 class="title name-title">Le Van Minh</h1>
+          
+          <div class="action-links mb-4">
+            <a href="#">EMAIL</a> | 
+            <a href="#">RESUME</a> | 
+            <a href="#">LINKEDIN</a> | 
+            <a href="#">SCHOLAR</a> | 
+            <a href="#">TWITTER</a> | 
+            <a href="#">GITHUB</a> | 
+            <a href="#">YOUTUBE</a>
+          </div>
+
+          <p class="is-size-6 mb-4 has-text-weight-bold">
+            AI & Robotics Researcher | VinRobotics | HUST
+          </p>
+          
+          <p class="is-size-6 bio-text">
+            I am currently working as <strong>Researcher</strong> at <a href="#">VinRobotics</a> supervised by <a href="#">Prof. Le Thai An</a>. I recently completed a Bachelor's degree with major in Electrical and Telecommunication Engineering at the School of Electrical and Electronic Engineering - <a href="#">Hanoi University of Science and Technology (SEEE-HUST)</a>. I am interested in solving AI and Robotics problems, especially Vision - Language - Action (VLA) for humanoid robots. In the past, I worked as a research assistant at <a href="#">MPEC</a> Lab. I have previously done an internship at <a href="#">Samsung R&D</a>, and course training at <a href="#">Viettel High Tech</a> in Hanoi. I have also participated in <a href="#">VSS (Vietnam School of Science)</a> sponsored by <a href="#">ICISE</a> and <a href="#">VIASM</a>, and <a href="#">SOICT summer school 2025</a> organized by <a href="#">SOICT</a>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT AREA ================= -->
+  <section>
+    <div class="custom-container content-wrapper">
+      
+      <!-- NEWS SECTION -->
+      <div class="layout-row" style="margin-bottom: 1rem;">
+        <div class="layout-left">
+          <h2 class="title is-4 section-title">News</h2>
+        </div>
+        <div class="layout-right"></div>
+      </div>
+
+      <div class="news-list mb-6">
+        
+        <!-- Always visible news items -->
+        <div class="layout-row news-item">
+          <div class="layout-left news-date">04/2026:</div>
+          <div class="layout-right news-content">I joined <a href="#">VinRobotics</a> as an <strong>AI & Robotics Researcher</strong> (full-time).</div>
+        </div>
+        
+        <div class="layout-row news-item">
+          <div class="layout-left news-date">01/2026:</div>
+          <div class="layout-right news-content">I got an internship at <a href="#">VinRobotics</a>.</div>
+        </div>
+        
+        <div class="layout-row news-item">
+          <div class="layout-left news-date">10/2025:</div>
+          <div class="layout-right news-content">
+            <p>I was honored on Graduation Ceremony with <strong style="color: #c94f4f;">Certificate of Merit - Excellent Graduate</strong> of Academic Year 2024 - 2025 by Director of Hanoi University of Science and Technology (HUST).<br>
+            <em style="font-size: 0.9em; color: #666;">(This award for student having top CPA and training score during 4 year ~ top 5% graduates).</em></p>
+            <p class="mt-4">I received a <strong style="color: #c94f4f;">Gold Coin</strong> for the excellent bachelor degree - HUST.</p>
+            <p class="mt-4"><strong style="color: #c94f4f;">Top 3 CroCoDL Workshop Challenge @ ICCV 2025</strong>: <a href="#">CroCoDL - Cross-device Collaborative Dataset for Localization</a><br>Organized by: <a href="#">mihaidusmanu</a>.</p>
+          </div>
+        </div>
+
+        <div class="layout-row news-item">
+          <div class="layout-left news-date">09/2025:</div>
+          <div class="layout-right news-content">I participated in <a href="#">SOICT summer school 2025</a> with topic: AI Agent.</div>
+        </div>
+
+        <div class="layout-row news-item">
+          <div class="layout-left news-date">08/2025:</div>
+          <div class="layout-right news-content">
+            <p>I participated in <a href="#">12th Vietnam Summer School of Science</a>, ICISE Conference, Quy Nhon - Viet Nam.</p>
+            <p class="mt-2">I also took sponsor by VIASM for travel grant to attend 12th VSSS when belong to "<strong style="color: #c94f4f;">Top STEM Student</strong>" shortlist.</p>
+          </div>
+        </div>
+
+        <!-- Hidden news items (toggled via JS) -->
+        <div id="more-news" class="is-hidden">
+          <div class="layout-row news-item">
+            <div class="layout-left news-date">07/2025:</div>
+            <div class="layout-right news-content">I received the <strong style="color: #c94f4f;">Best Graduation Thesis Award</strong> of Thesis Defense at HUST in the 20242 semester.</div>
+          </div>
+          <div class="layout-row news-item">
+            <div class="layout-left news-date">05/2025:</div>
+            <div class="layout-right news-content">
+              <p>I was awarded <strong style="color: #c94f4f;">Third Place in Student Research Competition 2025</strong> - SEEE/HUST.</p>
+              <p class="mt-3">Our paper "<a href="#">Solid waste classification using Deep Learning Fusion Model</a>" was accepted as a <strong style="color: #c94f4f;">full paper with oral presentation</strong> at <a href="#">IWANN 2025 - 18th International Work-Conference on Artificial Neural Networks, A Coruña, Spain</a></p>
+              <p class="mt-2" style="font-size: 0.85em; color: #666;"><em>* Notes: This is my first research paper. I contributed 100% of the code and wrote the first draft, as well as improved the paper. So, quietly proud of the first milestone in my research career! I would also like to give my big thank to my supervisor Prof. Pham Doan Tinh for supporting me when doing this research.</em></p>
+            </div>
+          </div>
+          <div class="layout-row news-item">
+            <div class="layout-left news-date">04/2025:</div>
+            <div class="layout-right news-content">I received <strong style="color: #c94f4f;">Academic Achievement Scholarship, Grade: Excellent</strong> with GPA: 3.86, training score: 93 - HUST.</div>
+          </div>
+          <div class="layout-row news-item">
+            <div class="layout-left news-date">03/2025:</div>
+            <div class="layout-right news-content">I started researching in Visual Mapping and Localization, mainly focus on using Deep Learning technique as collaborator with <a href="#">Aislab/ Ritsumeikan University</a>.</div>
+          </div>
+          <div class="layout-row news-item">
+            <div class="layout-left news-date">08/2024:</div>
+            <div class="layout-right news-content">
+              <p>I was selected for and successfully completed an internship at <a href="#">Samsung R&D center</a>.</p>
+              <p class="mt-2">I completed the course "Protocols for 5G mobile systems" organized by <a href="#">Viettel High Tech</a> and was recognized with the <strong style="color: #c94f4f;">Best Final Project Award</strong>.</p>
+            </div>
+          </div>
+          <div class="layout-row news-item">
+            <div class="layout-left news-date">01/2023:</div>
+            <div class="layout-right news-content">I joined MPEC research group of <a href="#">Prof. Pham Doan Tinh</a> where I learned research skills, joined lab research activities besides learning course in university.</div>
+          </div>
+        </div>
+
+        <div class="has-text-centered mt-4">
+          <button id="toggle-news-btn" class="button is-small is-ghost show-more-btn">↓ SHOW MORE ↓</button>
+        </div>
+      </div>
+
+      <!-- MY RESEARCH SECTION -->
+      <div class="layout-row" style="margin-bottom: 1rem;">
+        <div class="layout-left">
+          <h2 class="title is-4 section-title">My Research</h2>
+        </div>
+        <div class="layout-right"></div>
+      </div>
+      
+      <div class="research-list mb-6">
+        
+        <!-- Research Item 1 -->
+        <div class="layout-row research-item mb-5">
+          <div class="layout-left image-col">
+            <figure class="image">
+              <img src="./static/images/robogaze.png" alt="RoboGaze">
+            </figure>
+          </div>
+          <div class="layout-right detail-col">
+            <p class="has-text-weight-bold mb-1">RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis</p>
+            <p class="mb-1" style="font-size: 0.9em;">Minh Loi Nguyen, Nghiem Tuong Diep, Hung Khang Nguyen, <strong>Minh Le</strong>, Doanh Le Thien, Hoang H. Tran, Dung Duy Le, Vu Duong, Daniel Sonntag, An Thai Le, Duy M. H. Nguyen, Ngo Anh Vien, Tran Van Nhiem</p>
+            <p class="mb-2" style="color: #666; font-size: 0.85em;"><em>under review</em></p>
+            <div class="resource-links">
+              <a href="#">Paper</a> | 
+              <a href="#">Website</a> | 
+              <a href="#">Code</a> | 
+              <a href="#">Bibtex</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Research Item 2 -->
+        <div class="layout-row research-item mb-5">
+          <div class="layout-left image-col">
+            <figure class="image">
+              <img src="./static/images/croco.png" alt="CroCoDL">
+            </figure>
+          </div>
+          <div class="layout-right detail-col">
+            <p class="has-text-weight-bold mb-1">CroCoDL Workshop Challenge @ ICCV 2025:<br>CroCoDL - Cross-device Collaborative Dataset for Localization</p>
+            <p class="mb-1" style="font-size: 0.9em;">Method: <a href="#">MegaLoc</a> + <a href="#">SuperPoint</a> + <a href="#">SuperGlue</a> + <a href="#">LightGlue</a></p>
+            <p class="mb-1" style="font-size: 0.9em;">Track: Other</p>
+            <p class="mb-1" style="font-size: 0.9em;"><strong style="color: #d4af37;">3rd Place 🥉</strong> on the leaderboard</p>
+            <p class="mb-2" style="color: #666; font-size: 0.8em;"><em>#note: workshop competition != main conference</em></p>
+          </div>
+        </div>
+
+        <!-- Research Item 3 -->
+        <div class="layout-row research-item mb-5">
+          <div class="layout-left image-col">
+            <figure class="image">
+              <img src="./static/images/solid_w.png" alt="Solid Waste">
+            </figure>
+          </div>
+          <div class="layout-right detail-col">
+            <p class="has-text-weight-bold mb-1">Solid Waste Classification using Deep Learning Fusion Model</p>
+            <p class="mb-1" style="font-size: 0.9em;"><a href="#">IWANN 2025 - oral presentation and full paper</a></p>
+            <p class="mb-1" style="font-size: 0.9em;"><a href="#">HUST Thesis Defense - best graduation thesis</a></p>
+            <div class="resource-links mt-2">
+              <a href="#">Paper</a> | 
+              <a href="#">Slides</a> | 
+              <a href="#">Code</a> | 
+              <a href="#">Bibtex</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AWARDS SECTION -->
+      <div class="layout-row" style="margin-bottom: 0;">
+        <div class="layout-left">
+          <h2 class="title section-title" style="margin-bottom: 0.5rem !important;">Awards</h2>
+        </div>
+        <div class="layout-right"></div>
+      </div>
+
+      <div style="margin-left: 20px;" class="awards-list content mb-6">
+        <ul>
+          <li><strong>Certificate of Merit - Excellent Graduate</strong> of Academic Year 2024 - 2025 (HUST).</li>
+          <li><strong>Gold Coin</strong> for the excellent bachelor degree (HUST).</li>
+          <li><strong>Top 3</strong> CroCoDL Workshop Challenge @ ICCV 2025.</li>
+          <li><strong>Best Graduation Thesis Award</strong> - HUST 20242.</li>
+          <li><strong>Third Place</strong> in Student Research Competition 2025 - SEEE/HUST.</li>
+          <li><strong>Academic Achievement Scholarship, Grade: Excellent</strong> (GPA: 3.86) - HUST.</li>
+          <li><strong>Best Final Project Award</strong> - Viettel High Tech.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer custom-footer">
+    <div class="content has-text-centered">
+      <p class="is-size-7">
+        © 2026 Paul-Edouard Sarlin. Design inspired by <a href="https://nerfies.github.io/">Nerfies</a> and <a href="https://psarlin.com">psarlin.com</a>.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* 
+  Custom styles for Personal Academic Portfolio 
+  Overrides Bulma defaults to match Paul Sarlin's design
+*/
+
+/* Base typography */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333333;
+  font-size: 16px; /* Increased base font to match standard readable size */
+  line-height: 1.6;
+}
+
+/* Link colors (The specific Teal/Blue used by Sarlin) */
+a {
+  color: #2b7a9f;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Profile Avatar */
+.profile-avatar {
+  display: block;
+  margin: 0;
+  border-radius: 50%;
+  width: 260px; /* Increased from 220px to match Sarlin's larger avatar */
+  height: 260px;
+  object-fit: cover;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Name Title */
+.name-title {
+  font-weight: 400;
+  color: #222;
+  font-size: 2.6rem !important; /* Larger name */
+  margin-bottom: 0.5rem !important;
+  margin-top: 0.5rem;
+}
+
+/* Action Links (EMAIL | RESUME etc) */
+.action-links {
+  font-size: 0.85rem; /* Larger links */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #aaa; /* The pipe dividers */
+}
+
+.action-links a {
+  font-weight: normal;
+  margin: 0 0.2rem;
+}
+
+.bio-text {
+  line-height: 1.6;
+  color: #444;
+  font-size: 1rem; /* Same as base font */
+}
+
+/* Custom Fixed Grid Layout */
+.custom-container {
+  width: 100%;
+  max-width: 1300px !important; /* Increased from 1100px so text lines can be longer */
+  margin: 0; 
+  margin-left: 12vw; /* Left-aligned instead of centered! */
+  padding: 0 20px;
+}
+
+.layout-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2rem; /* Increased spacing between rows */
+}
+
+.layout-left {
+  width: 260px; /* Exact match to new avatar size */
+  flex-shrink: 0;
+  margin-right: 40px; /* Slightly wider gap */
+}
+
+.layout-right {
+  flex-grow: 1;
+}
+
+/* Header Section styling */
+.header-section {
+  background-color: #f5f5f5; /* Light gray background */
+  padding: 2.5rem 0; 
+  margin-bottom: 2.5rem;
+}
+
+/* Main Content Area */
+.content-wrapper {
+  padding-top: 0.5rem;
+}
+
+.section-title {
+  font-weight: 400;
+  color: #222;
+  font-size: 1.8rem !important; /* Larger section titles */
+  margin-bottom: 1.5rem !important;
+}
+
+/* News Section */
+.news-item {
+  margin-bottom: 0.8rem !important; /* More breathing room */
+}
+
+.news-date {
+  color: #555;
+  font-size: 1rem; /* Match base font size */
+  text-align: right;
+  padding-top: 1px;
+}
+
+.news-content {
+  font-size: 1rem; /* Match base font size */
+  line-height: 1.5;
+}
+
+.show-more-btn {
+  color: #999;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+.show-more-btn:hover {
+  background: transparent;
+  color: #555;
+}
+
+/* Research Section */
+.research-item {
+  align-items: flex-start;
+}
+
+.image-col {
+  width: 390px !important; /* 1.5x larger than the standard 260px avatar column */
+}
+
+.research-item {
+  margin-bottom: 4.5rem !important; /* 1.5x larger gap between projects */
+}
+
+.image-col figure {
+  margin: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.image-col img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.resource-links {
+  font-size: 0.9rem;
+  color: #7a7a7a;
+}
+
+/* Awards Section */
+.awards-list ul {
+  list-style-type: disc;
+  margin-left: 2em;
+}
+
+.awards-list li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Footer */
+.custom-footer {
+  background-color: transparent;
+  padding: 3rem 1.5rem;
+  color: #999;
+}
