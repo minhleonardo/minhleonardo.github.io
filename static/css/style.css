@@ -3,18 +3,52 @@
   Overrides Bulma defaults to match Paul Sarlin's design
 */
 
+/* CSS Variables for Theming */
+:root {
+  --bg-color: #ffffff;
+  --header-bg: #f5f5f5;
+  --text-main: #333333;
+  --text-muted: #555555;
+  --text-light: #7a7a7a;
+  --title-color: #222222;
+  --link-color: #2b7a9f;
+  --link-hover: #1e5a75;
+  --shadow-color: rgba(0,0,0,0.1);
+  --shadow-avatar: rgba(0,0,0,0.12);
+  --border-avatar: #ffffff;
+  --divider-color: #aaaaaa;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --header-bg: #1e1e1e;
+  --text-main: #e0e0e0;
+  --text-muted: #b0b0b0;
+  --text-light: #888888;
+  --title-color: #ffffff;
+  --link-color: #5eb8e0;
+  --link-hover: #82cfff;
+  --shadow-color: rgba(0,0,0,0.5);
+  --shadow-avatar: rgba(0,0,0,0.4);
+  --border-avatar: #2a2a2a;
+  --divider-color: #555555;
+}
+
 /* Base typography */
 body {
   font-family: Arial, Helvetica, sans-serif;
-  color: #333333;
+  background-color: var(--bg-color);
+  color: var(--text-main);
   font-size: 16px; /* Increased base font to match standard readable size */
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Link colors (The specific Teal/Blue used by Sarlin) */
 a {
-  color: #2b7a9f;
+  color: var(--link-color);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 a:hover {
@@ -26,16 +60,18 @@ a:hover {
   display: block;
   margin: 0;
   border-radius: 50%;
-  width: 260px; /* Increased from 220px to match Sarlin's larger avatar */
-  height: 260px;
+  width: 310px; /* Increased to balance with text height */
+  height: 310px;
   object-fit: cover;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border: 5px solid var(--border-avatar);
+  box-shadow: 0 4px 12px var(--shadow-avatar);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Name Title */
 .name-title {
   font-weight: 400;
-  color: #222;
+  color: var(--title-color);
   font-size: 2.6rem !important; /* Larger name */
   margin-bottom: 0.5rem !important;
   margin-top: 0.5rem;
@@ -46,7 +82,7 @@ a:hover {
   font-size: 0.85rem; /* Larger links */
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #aaa; /* The pipe dividers */
+  color: var(--divider-color); /* The pipe dividers */
 }
 
 .action-links a {
@@ -56,7 +92,7 @@ a:hover {
 
 .bio-text {
   line-height: 1.6;
-  color: #444;
+  color: var(--text-main);
   font-size: 1rem; /* Same as base font */
 }
 
@@ -76,7 +112,7 @@ a:hover {
 }
 
 .layout-left {
-  width: 260px; /* Exact match to new avatar size */
+  width: 310px; /* Exact match to new avatar size */
   flex-shrink: 0;
   margin-right: 40px; /* Slightly wider gap */
 }
@@ -87,9 +123,10 @@ a:hover {
 
 /* Header Section styling */
 .header-section {
-  background-color: #f5f5f5; /* Light gray background */
+  background-color: var(--header-bg); /* Light gray background */
   padding: 2.5rem 0; 
   margin-bottom: 2.5rem;
+  transition: background-color 0.3s ease;
 }
 
 /* Main Content Area */
@@ -99,7 +136,7 @@ a:hover {
 
 .section-title {
   font-weight: 400;
-  color: #222;
+  color: var(--title-color);
   font-size: 1.8rem !important; /* Larger section titles */
   margin-bottom: 1.5rem !important;
 }
@@ -110,7 +147,7 @@ a:hover {
 }
 
 .news-date {
-  color: #555;
+  color: var(--text-muted);
   font-size: 1rem; /* Match base font size */
   text-align: right;
   padding-top: 1px;
@@ -146,7 +183,7 @@ a:hover {
 
 .image-col figure {
   margin: 0;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px var(--shadow-color);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -159,13 +196,37 @@ a:hover {
 
 .resource-links {
   font-size: 0.9rem;
-  color: #7a7a7a;
+  color: var(--text-light);
 }
 
 /* Awards Section */
 .awards-list ul {
-  list-style-type: disc;
-  margin-left: 2em;
+  list-style-type: none;
+  padding-left: 0;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  z-index: 100;
+}
+
+.theme-toggle:hover {
+  color: var(--link-color);
+  transform: scale(1.1);
+}
+
+/* Relative positioning for the header to contain the absolute toggle button on large screens */
+.header-section {
+  position: relative;
 }
 
 .awards-list li {
