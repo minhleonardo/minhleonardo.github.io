@@ -1,242 +1,1038 @@
-/* 
-  Custom styles for Personal Academic Portfolio 
-  Overrides Bulma defaults to match Paul Sarlin's design
-*/
+/* ==========================================================================
+   Personal Academic Portfolio - Le Van Minh
+   Design inspired by Marcel Torne (marceltorne.github.io)
+   Upgraded for full Laptop, Tablet & Mobile Responsiveness
+   ========================================================================== */
 
-/* CSS Variables for Theming */
+/* Default Theme: Sun Mode (Cardinal Crimson) */
 :root {
-  --bg-color: #ffffff;
-  --header-bg: #f5f5f5;
-  --text-main: #333333;
-  --text-muted: #555555;
-  --text-light: #7a7a7a;
-  --title-color: #222222;
-  --link-color: #2b7a9f;
-  --link-hover: #1e5a75;
-  --shadow-color: rgba(0,0,0,0.1);
-  --shadow-avatar: rgba(0,0,0,0.12);
-  --border-avatar: #ffffff;
-  --divider-color: #aaaaaa;
+  --bg: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --surface: #e2dbdb;
+  --text: #3d2226;
+  --strong: #8c1515;
+  /* Bold text capped at R8 */
+  --accent: #8c1515;
+  --muted: #a38487;
+  --border-soft: #d9cecf;
+  /*--link: #b82828;*/
+  --link: #1387e6;
+  --link-hover: #821616;
+  --highlight-red: #b82828;
+  --highlight-gold: #a67c00;
+  --white: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.42);
+
+  /* Font Presets — swap --font-main between var(--font-raleway) and var(--font-quicksand) to compare */
+  --font-quicksand: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-raleway: 'Raleway', 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-main: var(--font-quicksand);
+  /*--font-raleway*/
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --header-height: 150px;
+  --container-max: 1080px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --transition: 0.18s ease;
 }
 
-[data-theme="dark"] {
-  --bg-color: #121212;
-  --header-bg: #1e1e1e;
-  --text-main: #e0e0e0;
-  --text-muted: #b0b0b0;
-  --text-light: #888888;
-  --title-color: #ffffff;
-  --link-color: #5eb8e0;
-  --link-hover: #82cfff;
-  --shadow-color: rgba(0,0,0,0.5);
-  --shadow-avatar: rgba(0,0,0,0.4);
-  --border-avatar: #2a2a2a;
-  --divider-color: #555555;
+/* Earth Mode (Marcel Torne Slate Blue) */
+[data-theme="earth"] {
+  --bg: #e5e8eb;
+  --bg-glass: rgba(229, 232, 235, 0.92);
+  --surface: #dce1e6;
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --text: #28435c;
+  --strong: #28435c;
+  --accent: #435d75;
+  --muted: #8ca0ab;
+  --border-soft: #cfd7de;
+  --link: #1387e6;
+  --link-hover: #0d66b3;
+  --highlight-red: #c94f4f;
+  --highlight-gold: #a67c00;
 }
 
-/* Base typography */
+/* Moon Mode (Dark Slate Night) */
+[data-theme="moon"] {
+  --bg: #0f172a;
+  --bg-glass: rgba(15, 23, 42, 0.90);
+  --surface: #1e293b;
+  --card-bg: rgba(30, 41, 59, 0.72);
+  --text: #e2e8f0;
+  --strong: #f8fafc;
+  --accent: #60a5fa;
+  --muted: #94a3b8;
+  --border-soft: #334155;
+  --link: #38bdf8;
+  --link-hover: #7dd3fc;
+  --highlight-red: #f87171;
+  --highlight-gold: #fbbf24;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 165px;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  font-size: 16px; /* Increased base font to match standard readable size */
-  line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Link colors (The specific Teal/Blue used by Sarlin) */
 a {
-  color: var(--link-color);
+  color: var(--link);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color var(--transition);
+}
+
+strong,
+b {
+  color: var(--strong);
 }
 
 a:hover {
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
-/* Profile Avatar */
-.profile-avatar {
-  display: block;
-  margin: 0;
-  border-radius: 50%;
-  width: 310px; /* Increased to balance with text height */
-  height: 310px;
-  object-fit: cover;
-  border: 5px solid var(--border-avatar);
-  box-shadow: 0 4px 12px var(--shadow-avatar);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Name Title */
-.name-title {
-  font-weight: 400;
-  color: var(--title-color);
-  font-size: 2.6rem !important; /* Larger name */
-  margin-bottom: 0.5rem !important;
-  margin-top: 0.5rem;
-}
-
-/* Action Links (EMAIL | RESUME etc) */
-.action-links {
-  font-size: 0.85rem; /* Larger links */
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--divider-color); /* The pipe dividers */
-}
-
-.action-links a {
-  font-weight: normal;
-  margin: 0 0.2rem;
-}
-
-.bio-text {
-  line-height: 1.6;
-  color: var(--text-main);
-  font-size: 1rem; /* Same as base font */
-}
-
-/* Custom Fixed Grid Layout */
-.custom-container {
-  width: 100%;
-  max-width: 1300px !important; /* Increased from 1100px so text lines can be longer */
-  margin: 0; 
-  margin-left: 12vw; /* Left-aligned instead of centered! */
-  padding: 0 20px;
-}
-
-.layout-row {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 2rem; /* Increased spacing between rows */
-}
-
-.layout-left {
-  width: 310px; /* Exact match to new avatar size */
-  flex-shrink: 0;
-  margin-right: 40px; /* Slightly wider gap */
-}
-
-.layout-right {
-  flex-grow: 1;
-}
-
-/* Header Section styling */
-.header-section {
-  background-color: var(--header-bg); /* Light gray background */
-  padding: 2.5rem 0; 
-  margin-bottom: 2.5rem;
-  transition: background-color 0.3s ease;
-}
-
-/* Main Content Area */
-.content-wrapper {
-  padding-top: 0.5rem;
-}
-
-.section-title {
-  font-weight: 400;
-  color: var(--title-color);
-  font-size: 1.8rem !important; /* Larger section titles */
-  margin-bottom: 1.5rem !important;
-}
-
-/* News Section */
-.news-item {
-  margin-bottom: 0.8rem !important; /* More breathing room */
-}
-
-.news-date {
-  color: var(--text-muted);
-  font-size: 1rem; /* Match base font size */
-  text-align: right;
-  padding-top: 1px;
-}
-
-.news-content {
-  font-size: 1rem; /* Match base font size */
-  line-height: 1.5;
-}
-
-.show-more-btn {
-  color: #999;
-  font-size: 0.7rem;
-  letter-spacing: 1px;
-}
-.show-more-btn:hover {
-  background: transparent;
-  color: #555;
-}
-
-/* Research Section */
-.research-item {
-  align-items: flex-start;
-}
-
-.image-col {
-  width: 390px !important; /* 1.5x larger than the standard 260px avatar column */
-}
-
-.research-item {
-  margin-bottom: 4.5rem !important; /* 1.5x larger gap between projects */
-}
-
-.image-col figure {
-  margin: 0;
-  box-shadow: 0 1px 3px var(--shadow-color);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.image-col img {
-  width: 100%;
+img {
+  max-width: 100%;
   height: auto;
   display: block;
 }
 
-.resource-links {
-  font-size: 0.9rem;
-  color: var(--text-light);
+/* ==========================================================================
+   HEADER & NAVIGATION (Fixed, Marcel Torne Signature Style)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 18px 20px 14px;
+  text-align: center;
+  transition: background-color 0.25s ease;
 }
 
-/* Awards Section */
-.awards-list ul {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-/* Theme Toggle Button */
 .theme-toggle {
   position: absolute;
   top: 20px;
-  right: 20px;
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 1.5rem;
+  right: 24px;
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 12px;
   cursor: pointer;
-  transition: color 0.3s ease, transform 0.3s ease;
-  z-index: 100;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .theme-toggle:hover {
-  color: var(--link-color);
-  transform: scale(1.1);
+  background-color: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
 }
 
-/* Relative positioning for the header to contain the absolute toggle button on large screens */
-.header-section {
+.my-name-title {
+  margin: 0 0 10px;
+  font-family: var(--font-main);
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.my-name-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-bar {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--muted);
+  max-width: 100%;
+}
+
+.nav-bar li {
+  display: flex;
+  align-items: center;
   position: relative;
 }
 
-.awards-list li {
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
+.nav-bar li:not(:last-child)::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 18px;
+  background-color: var(--muted);
 }
 
-/* Footer */
-.custom-footer {
-  background-color: transparent;
-  padding: 3rem 1.5rem;
-  color: #999;
+.nav-bar li a {
+  display: block;
+  padding: 10px 18px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-bar li a:hover,
+.nav-bar li a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav-bar li a.active {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MAIN PAGE LAYOUT (Left-aligned like Marcel Torne)
+   ========================================================================== */
+.page-wrapper {
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--header-height) + 28px) 3% 115px;
+}
+
+/* About Layout: Left-aligned Text + Fixed Cutout Portrait on Right */
+.about-layout {
+  display: block;
+  position: relative;
+}
+
+.about-main {
+  position: relative;
+  z-index: 2;
+  max-width: min(680px, 48vw);
+  min-width: 0;
+}
+
+.about-portrait-col {
+  position: fixed;
+  left: min(780px, 57vw);
+  top: 190px;
+  width: min(350px, 34vw);
+  z-index: 1;
+}
+
+.about-portrait-col.portrait-mode-cutout {
+  left: 40vw;
+  /* Trái / Phải: giảm -> dịch TRÁI (vd 40vw) | tăng -> dịch PHẢI (vd 55vw) */
+  right: 5vw;
+  /* Khoảng cách tới mép phải màn hình */
+  top: auto;
+  bottom: 0;
+  /* 0 = chạm sát đáy màn hình | tăng (vd 20px) để nhấc cả khung ảnh lên */
+  width: auto;
+  height: calc(100vh - 170px);
+  /* Lên / Xuống: giảm số px -> đẩy đầu ảnh LÊN | tăng số px -> hạ đầu ảnh XUỐNG */
+  max-height: 780px;
+  /* Chiều cao tối đa của khung trên màn hình lớn */
+  overflow: visible;
+  /* Để bong bóng thoại hiển thị tự do không bị cắt */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.portrait-cutout-wrap {
+  height: 100%;
+  overflow: hidden;
+  /* Cắt gọn phần chân thò xuống dưới đáy màn hình */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.portrait-cutout {
+  height: 220%;
+  /* 100% = cả người + chân | 150–180% = nửa thân trên + sư tử con + ba lô */
+  width: auto;
+  max-width: none;
+  display: block;
+  /* transform: translateY(0px);  <- Bỏ comment để dịch riêng nhân vật lên (số âm) / xuống (số dương) */
+}
+
+/* ==========================================================================
+   HANDWRITTEN DOODLE ANNOTATION (Text + Arrow pointing to Face)
+   ========================================================================== */
+.hero-annotation {
+  position: absolute;
+  top: 10px;
+  right: min(30px, 4vw);
+  max-width: 265px;
+  color: var(--accent);
+  z-index: 10;
+  pointer-events: none;
+  animation: floatBubble 3s ease-in-out infinite alternate;
+}
+
+.annotation-text {
+  font-family: 'Caveat', 'Quicksand', cursive, sans-serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent);
+  letter-spacing: 0.2px;
+}
+
+.annotation-arrow {
+  width: 125px;
+  height: auto;
+  color: var(--accent);
+  margin-top: 4px;
+  margin-left: -25px;
+  display: block;
+}
+
+/* ==========================================================================
+   LION MASCOT ANNOTATION (Text + Arrow pointing to Lion)
+   ========================================================================== */
+.hero-annotation-lion {
+  position: absolute;
+  top: 330px;
+  /* Lên / Xuống: giảm px -> bay LÊN cao | tăng px -> hạ XUỐNG gần chú sư tử */
+  right: 560px;
+  /* Trái / Phải: giảm px -> sang TRÁI | tăng px -> sang PHẢI vào sát sư tử */
+  max-width: 170px;
+  color: var(--accent);
+  z-index: 10;
+  pointer-events: none;
+  animation: floatBubble 3.5s ease-in-out infinite alternate;
+}
+
+.hero-annotation-lion .annotation-text {
+  font-family: 'Caveat', 'Quicksand', cursive, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--accent);
+  text-align: left;
+}
+
+.annotation-arrow-lion {
+  width: 85px !important;
+  height: 52px !important;
+  color: var(--accent);
+  margin-top: 3px;
+  margin-left: 10px;
+  display: block;
+}
+
+/* ==========================================================================
+   FLOATING SPEECH BUBBLE (Cuộn theo nội dung trang)
+   ========================================================================== */
+.hero-speech-bubble {
+  position: absolute;
+  top: -10px;
+  /* Lên / Xuống: giảm px (vd -10px) -> đẩy LÊN cao hơn | tăng px -> hạ XUỐNG */
+  right: 0px;
+  /* Trái / Phải: tăng px -> dịch sang TRÁI | giảm px -> dịch sang PHẢI */
+  left: auto;
+  max-width: 300px; 
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(40, 67, 92, 0.12);
+  pointer-events: auto;
+  z-index: 10;
+  animation: floatBubble 3s ease-in-out infinite alternate;
+}
+
+.hero-speech-bubble strong {
+  color: var(--strong);
+}
+
+.hero-speech-bubble .bubble-wave {
+  display: inline-block;
+  margin-right: 2px;
+}
+
+/* Đuôi nhọn trỏ xuống dưới (hướng về phía đầu nhân vật) */
+.hero-speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  bottom: -9px;
+  top: auto;
+  transform: none;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 9px solid var(--border-soft);
+}
+
+.hero-speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: 29px;
+  bottom: -7px;
+  top: auto;
+  transform: none;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--surface);
+}
+
+@keyframes floatBubble {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+.editorial-card {
+  margin: 0;
+  text-align: center;
+}
+
+.editorial-img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 14px 36px rgba(40, 67, 92, 0.14);
+  display: block;
+}
+
+.editorial-caption {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+
+.editorial-caption span {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   BIO FILTER TOGGLE (Segmented Pill Switch)
+   ========================================================================== */
+.bio-filter,
+.pub-filter {
+  display: inline-flex;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 24px;
+  max-width: 100%;
+}
+
+.bio-btn,
+.pub-filter-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 8px 18px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.bio-btn:not(:last-child),
+.pub-filter-btn:not(:last-child) {
+  border-right: 1px solid var(--muted);
+}
+
+.bio-btn.active,
+.pub-filter-btn.active {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+.bio-btn:hover:not(.active),
+.pub-filter-btn:hover:not(.active) {
+  background-color: var(--surface);
+  color: var(--accent);
+}
+
+.bio-panel p {
+  margin: 0 0 16px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.bio-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SECTION HEADINGS
+   ========================================================================== */
+.content-section {
+  margin-top: 46px;
+}
+
+.section-heading {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-rule {
+  border: none;
+  border-top: 1px solid var(--muted);
+  margin: 0 0 10px;
+}
+
+/* ==========================================================================
+   NEWS TIMELINE
+   ========================================================================== */
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.news-item {
+  display: flex;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+  align-items: baseline;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-date {
+  flex: 0 0 84px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+}
+
+.news-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.news-text p {
+  margin: 0 0 8px;
+}
+
+.news-text p:last-child {
+  margin-bottom: 0;
+}
+
+.news-note {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.badge-red {
+  color: var(--highlight-red);
+  font-weight: 700;
+}
+
+.badge-gold {
+  color: var(--highlight-gold);
+  font-weight: 700;
+}
+
+.show-more-wrap {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.show-more-btn {
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 7px 18px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.show-more-btn:hover {
+  background-color: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   AWARDS LIST
+   ========================================================================== */
+.awards-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+}
+
+.awards-list li {
+  position: relative;
+  padding: 8px 0 8px 20px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.awards-list li:last-child {
+  border-bottom: none;
+}
+
+.awards-list li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PUBLICATIONS PAGE
+   ========================================================================== */
+.publications-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.project-card:last-child {
+  border-bottom: none;
+}
+
+.project-thumb-wrap {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+}
+
+.project-thumb-wrap a {
+  display: block;
+}
+
+.project-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.project-card:hover .project-thumb {
+  transform: scale(1.02);
+}
+
+.project-info {
+  min-width: 0;
+}
+
+.project-title {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.project-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.project-title a:hover {
+  color: var(--link);
+  text-decoration-color: var(--link);
+}
+
+.project-authors {
+  margin: 0 0 6px;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.project-venue {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.project-links .sep {
+  color: var(--muted);
+  user-select: none;
+}
+
+.bibtex-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.bibtex-toggle:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.bibtex-box {
+  margin-top: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  position: relative;
+}
+
+.bibtex-box pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-bibtex-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: var(--font-main);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.copy-bibtex-btn:hover {
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   CONTACT PAGE
+   ========================================================================== */
+.contact-wrapper {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-top: 18px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+  align-items: baseline;
+}
+
+.contact-row:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  flex: 0 0 130px;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.94rem;
+}
+
+.contact-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   PAGE FOOTER NOTE
+   ========================================================================== */
+.site-credit {
+  margin-top: 48px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .about-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-main {
+    max-width: 100%;
+  }
+
+  /* Move editorial/cutout portrait cleanly above Bio on Tablet & Mobile */
+  .about-portrait-col,
+  .about-portrait-col.portrait-mode-cutout {
+    position: static;
+    order: -2;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    height: auto;
+    max-height: 290px;
+    overflow: hidden;
+    width: min(260px, 72vw);
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  .portrait-cutout {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .portrait-cutout-wrap {
+    height: auto;
+    max-height: 290px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .hero-speech-bubble {
+    position: static;
+    order: -1;
+    margin: 14px auto 10px;
+    max-width: min(320px, 88vw);
+    text-align: center;
+    animation: none;
+  }
+
+  .hero-annotation {
+    position: static;
+    order: -1;
+    margin: 12px auto 8px;
+    max-width: min(320px, 88vw);
+    text-align: center;
+    animation: none;
+  }
+
+  .hero-annotation-lion {
+    display: none;
+  }
+
+  .annotation-arrow {
+    margin: 6px auto 0;
+    transform: rotate(45deg);
+  }
+
+  .hero-speech-bubble::before,
+  .hero-speech-bubble::after {
+    display: none;
+  }
+
+  .page-wrapper {
+    padding: calc(var(--header-height) + 18px) 22px 115px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 132px;
+  }
+
+  html {
+    scroll-padding-top: 145px;
+  }
+
+  .site-header {
+    padding: 12px 12px 10px;
+  }
+
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+  }
+
+  .my-name-title {
+    font-size: clamp(1.75rem, 7vw, 2.3rem);
+    margin-bottom: 6px;
+  }
+
+  .nav-bar li a {
+    padding: 7px 11px;
+    font-size: 0.9rem;
+  }
+
+  .nav-bar li:not(:last-child)::after {
+    height: 14px;
+  }
+
+  .page-wrapper {
+    padding: calc(var(--header-height) + 14px) 16px 105px;
+  }
+
+  .about-portrait-col {
+    width: min(240px, 68vw);
+  }
+
+  /* Full-width easy-to-tap segmented controls on mobile */
+  .bio-filter,
+  .pub-filter {
+    display: flex;
+    width: 100%;
+  }
+
+  .bio-btn,
+  .pub-filter-btn {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .bio-panel p {
+    text-align: left;
+  }
+
+  /* Stack News date above text on narrow phones */
+  .news-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .news-date {
+    flex: none;
+  }
+
+  /* Stack Publication thumbnail above text on mobile */
+  .project-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .project-thumb {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Stack Contact rows on mobile */
+  .contact-card {
+    padding: 18px 18px;
+  }
+
+  .contact-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .contact-label {
+    flex: none;
+  }
 }

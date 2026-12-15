@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Publications and Research — Le Van Minh">
+  <title>Research — Minh Le</title>
+  <link rel="icon" type="image/png" href="./static/images/favicon.png?v=1">
+  <link rel="apple-touch-icon" href="./static/images/favicon.png?v=1">
+
+  <!-- Google Fonts: Raleway & Lato (Victoria Lin style) + Quicksand (Marcel Torne style, kept for easy switching) + Source Code Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Unified Responsive Stylesheet -->
+  <link rel="stylesheet" href="./static/css/style.css?v=27">
+
+  <!-- Shared Bottom Social Bar & Interactivity -->
+  <script src="./static/js/bottombar.js?v=2" defer></script>
+  <script src="./static/js/main.js?v=2" defer></script>
+</head>
+
+<body>
+
+  <!-- ================= FIXED HEADER ================= -->
+  <header class="site-header">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme mode"
+      title="Switch Sun / Earth / Moon">
+      ☀️ Sun
+    </button>
+    <h1 class="my-name-title"><a href="index.html">Minh Le</a></h1>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-bar">
+        <li><a href="index.html">About</a></li>
+        <li><a class="active" href="publications.html">Research</a></li>
+        <li><a href="index.html#awards">Awards</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="page-wrapper">
+    <div class="publications-wrapper">
+
+      <h2 class="section-heading">Research</h2>
+      <hr class="section-rule">
+
+      <!-- Selected / All Filter -->
+      <div class="pub-filter" role="tablist" aria-label="Filter publications">
+        <button class="pub-filter-btn active" type="button" data-filter="all">All</button>
+        <button class="pub-filter-btn" type="button" data-filter="selected">Selected</button>
+      </div>
+
+      <div class="project-list">
+
+        <!-- Publication 1: RoboGaze (Selected) -->
+        <article class="project-card">
+          <div class="project-thumb-wrap">
+            <a href="https://robogaze-eval.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="project-thumb" src="./static/images/robogaze.png" alt="RoboGaze paper figure">
+            </a>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">
+              RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis
+            </h3>
+            <p class="project-authors">
+              Minh-Loi Nguyen, Nghiem Tuong Diep, Hung Khang Nguyen, <strong>Minh Le</strong>,
+              Doanh Le Thien, Hoang H. Tran, Dung Duy Le, Vu Duong, Daniel Sonntag, An Thai Le,
+              Duy M. H. Nguyen, Ngo Anh Vien&dagger;, Tran Van Nhiem&dagger;.
+            </p>
+            <p class="project-venue">
+              <em>Under Review</em>
+            </p>
+            <div class="project-links">
+              <a href="https://arxiv.org/pdf/2606.28385" target="_blank" rel="noopener noreferrer">Paper</a>
+              <span class="sep">/</span>
+              <a href="https://robogaze-eval.github.io/" target="_blank" rel="noopener noreferrer">Website</a>
+              <span class="sep">/</span>
+              <a href="https://robogaze-eval.github.io/" target="_blank" rel="noopener noreferrer">Code</a>
+              <span class="sep">/</span>
+              <button class="bibtex-toggle" type="button" data-target="bib-robogaze">BibTeX</button>
+            </div>
+            <div id="bib-robogaze" class="bibtex-box is-hidden">
+              <button class="copy-bibtex-btn" type="button">Copy</button>
+              <pre>@article{nguyen2026robogaze,
+  title   = {RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis},
+  author  = {Nguyen, Minh-Loi and Diep, Nghiem Tuong and Nguyen, Hung Khang and Le, Minh and others},
+  journal = {Under Review},
+  year    = {2026}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 2: Solid Waste Classification (Selected) -->
+        <article class="project-card">
+          <div class="project-thumb-wrap">
+            <a href="https://link.springer.com/chapter/10.1007/978-3-032-02728-3_15" target="_blank" rel="noopener noreferrer">
+              <img class="project-thumb" src="./static/images/solid_w.png" alt="Solid Waste Classification figure">
+            </a>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">
+              Solid Waste Classification using Deep Learning Fusion Model
+            </h3>
+            <p class="project-authors">
+              <strong>Minh Le</strong>, Tinh Pham.
+            </p>
+            <p class="project-venue">
+              IWANN 2025 — 18th International Work-Conference on Artificial Neural Networks
+              <strong>(Oral, Full Paper)</strong><br>
+              <strong>Best Graduation Thesis (HUST)</strong>
+            </p>
+            <div class="project-links">
+              <a href="https://link.springer.com/chapter/10.1007/978-3-032-02728-3_15" target="_blank" rel="noopener noreferrer">Paper</a>
+              <span class="sep">/</span>
+              <a href="#" target="_blank" rel="noopener noreferrer">Slides</a>
+              <span class="sep">/</span>
+              <a href="#" target="_blank" rel="noopener noreferrer">Code</a>
+              <span class="sep">/</span>
+              <button class="bibtex-toggle" type="button" data-target="bib-solidwaste">BibTeX</button>
+            </div>
+            <div id="bib-solidwaste" class="bibtex-box is-hidden">
+              <button class="copy-bibtex-btn" type="button">Copy</button>
+              <pre>@inproceedings{le2025solidwaste,
+  title     = {Solid Waste Classification using Deep Learning Fusion Model},
+  author    = {Le, Van Minh and Pham, Doan Tinh},
+  booktitle = {International Work-Conference on Artificial Neural Networks (IWANN)},
+  year      = {2025}
+}</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 3: CroCoDL Challenge (Extra / Workshop Competition) -->
+        <article class="project-card pub-extra">
+          <div class="project-thumb-wrap">
+            <a href="https://www.codabench.org/competitions/9471/" target="_blank" rel="noopener noreferrer">
+              <img class="project-thumb" src="./static/images/croco.png" alt="CroCoDL Workshop Challenge figure">
+            </a>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">
+              CroCoDL Workshop Challenge @ ICCV 2025: Cross-device Collaborative Dataset for Localization
+            </h3>
+            <p class="project-authors">
+              Method: MegaLoc + SuperPoint + SuperGlue + LightGlue &middot; Track: Other
+            </p>
+            <p class="project-venue">
+              ICCV 2025 Workshop Challenge <br>
+              <span class="badge-red">(3rd Place 🥉 on Leaderboard)</span>
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="site-credit">
+        &copy; 2026 Minh Le &middot; Design inspired by
+        <a href="https://marceltorne.github.io/" target="_blank" rel="noopener noreferrer">Marcel Torne</a>.
+      </p>
+    </div>
+  </main>
+
+  <!-- ================= FLOATING BOTTOM SOCIAL BAR ================= -->
+  <bottom-bar-component></bottom-bar-component>
+
+</body>
+
+</html>
