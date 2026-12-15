@@ -43,9 +43,9 @@ class BottomBar extends HTMLElement {
           width: 46px;
           height: 46px;
           border-radius: 50%;
-          border: 2px solid var(--muted, #8ca0ab);
-          background-color: var(--muted, #8ca0ab);
-          color: var(--bg, #e5e8eb);
+          border: 2px solid #8ca0ab;
+          background-color: #8ca0ab;
+          color: #e5e8eb;
           box-shadow: 0 2px 6px rgba(40, 67, 92, 0.18);
           text-decoration: none;
           transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
@@ -58,22 +58,39 @@ class BottomBar extends HTMLElement {
         }
 
         .bottom-bar .social-icon:hover {
-          background-color: var(--bg, #e5e8eb);
-          color: var(--accent, #435d75);
-          border-color: var(--accent, #435d75);
+          background-color: #e5e8eb;
+          color: #435d75;
+          border-color: #435d75;
           transform: translateY(-2px);
+        }
+
+        [data-theme="moon"] .bottom-bar .social-icon {
+          border-color: #475569;
+          background-color: #334155;
+          color: #e2e8f0;
+        }
+
+        [data-theme="moon"] .bottom-bar .social-icon:hover {
+          background-color: #0f172a;
+          color: #60a5fa;
+          border-color: #60a5fa;
         }
 
         @media (max-width: 960px) {
           .bottom-bar {
             display: flex;
             justify-content: center;
-            background: var(--bg-glass, rgba(229, 232, 235, 0.88));
+            background: rgba(229, 232, 235, 0.88);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border-top: 1px solid var(--border-soft, #cfd7de);
+            border-top: 1px solid #cfd7de;
             padding: 10px 16px;
             pointer-events: auto;
+          }
+
+          [data-theme="moon"] .bottom-bar {
+            background: rgba(15, 23, 42, 0.90);
+            border-top-color: #334155;
           }
         }
 

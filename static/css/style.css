@@ -630,14 +630,9 @@ img {
 
 .awards-list li {
   position: relative;
-  padding: 8px 0 8px 20px;
-  border-bottom: 1px solid var(--border-soft);
+  padding: 6px 0 6px 20px;
   font-size: 0.96rem;
   line-height: 1.5;
-}
-
-.awards-list li:last-child {
-  border-bottom: none;
 }
 
 .awards-list li::before {
@@ -667,12 +662,37 @@ img {
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border-soft);
 }
 
-.project-card:last-child {
-  border-bottom: none;
+.project-media {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.project-venue-badge {
+  display: block;
+  width: 100%;
+  background-color: #8c1515;
+  color: var(--white);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 6px rgba(40, 67, 92, 0.14);
+}
+
+[data-theme="earth"] .project-venue-badge {
+  background-color: var(--accent);
+}
+
+[data-theme="moon"] .project-venue-badge {
+  background-color: #1d4ed8;
+  color: #f8fafc;
 }
 
 .project-thumb-wrap {
@@ -1016,6 +1036,10 @@ img {
   .project-card {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .project-media {
+    margin-top: 0;
   }
 
   .project-thumb {

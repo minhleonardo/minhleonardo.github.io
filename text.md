@@ -86,7 +86,7 @@ D:\trap\magic_lab\website\minhleonardo.github.io\static\images\magic.png
 
 ### Tab 1: Professional Bio
 
-I am currently working as an **AI & Robotics Researcher** at [VinRobotics](https://vinrobotics.net/vi), supervised by [Prof. Le Thai An](https://scholar.google.com/citations?hl=vi&user=k0r0tfUAAAAJ&view_op=list_works&sortby=pubdate). My research focuses on solving core AI and Robotics problems, especially **Vision-Language-Action (VLA)** models and **robot world models** for humanoid robots.
+I am currently working as an **AI & Robotics Researcher** at [VinRobotics](https://vinrobotics.net/vi), supervised by [Prof. Le Thai An](https://scholar.google.com/citations?hl=vi&user=k0r0tfUAAAAJ&view_op=list_works&sortby=pubdate). My research focuses on solving core AI and Robotics problems, especially **Vision-Language-Action (VLA)** models and **Robot World Models** for humanoid robots.
 
 I recently completed my Bachelor's degree in Electrical and Telecommunication Engineering at the School of Electrical and Electronic Engineering, [Hanoi University of Science and Technology (SEEE-HUST)](https://hust.edu.vn/), graduating as an **Excellent Graduate** (Top 5%) with the **Best Graduation Thesis Award**. Previously, I worked as a research assistant at MPEC Lab and collaborated on Visual Mapping & Localization with [AISLab, Ritsumeikan University](#).
 
@@ -135,9 +135,9 @@ I believe meaningful progress in robotics comes from combining rigorous foundati
 ### Item 1 (Selected)
 
 - **Title:** RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis
+- **Badge (above thumbnail):** `Under Review`
 - **Thumbnail:** `./static/images/robogaze.png` (click → `https://robogaze-eval.github.io/`)
 - **Authors:** Minh-Loi Nguyen, Nghiem Tuong Diep, Hung Khang Nguyen, **Minh Le**, Doanh Le Thien, Hoang H. Tran, Dung Duy Le, Vu Duong, Daniel Sonntag, An Thai Le, Duy M. H. Nguyen, Ngo Anh Vien†, Tran Van Nhiem†.
-- **Venue:** *Under Review*
 - **Links:**
   - Paper: `https://arxiv.org/pdf/2606.28385`
   - Website: `https://robogaze-eval.github.io/`
@@ -156,9 +156,10 @@ I believe meaningful progress in robotics comes from combining rigorous foundati
 ### Item 2 (Selected)
 
 - **Title:** Solid Waste Classification using Deep Learning Fusion Model
+- **Badge (above thumbnail):** `IWANN 2025`
 - **Thumbnail:** `./static/images/solid_w.png` (click → `https://link.springer.com/chapter/10.1007/978-3-032-02728-3_15`)
 - **Authors:** **Minh Le**, Tinh Pham.
-- **Venue:** IWANN 2025 — 18th International Work-Conference on Artificial Neural Networks **[(Oral, Full Paper)]**<br>**[Best Graduation Thesis (HUST)]**
+- **Venue Details:** **Best Graduation Thesis (HUST)**
 - **Links:**
   - Paper: `https://link.springer.com/chapter/10.1007/978-3-032-02728-3_15`
   - Slides: `#`
@@ -177,8 +178,9 @@ I believe meaningful progress in robotics comes from combining rigorous foundati
 ### Item 3 (All only — hidden when "Selected" is active)
 
 - **Title:** CroCoDL Workshop Challenge @ ICCV 2025: Cross-device Collaborative Dataset for Localization
+- **Badge (above thumbnail):** `ICCV 2025 Workshop`
 - **Thumbnail:** `./static/images/croco.png` (click → `https://www.codabench.org/competitions/9471/`)
-- **Venue:** ICCV 2025 Workshop Challenge **[RED: (3rd Place 🥉 on Leaderboard)]**
+- **Venue Details:** **[RED: (3rd Place 🥉 on Leaderboard)]**
 
 ---
 
