@@ -4,7 +4,7 @@
  *   setHeaderEffect('gnn-wave') | setHeaderEffect('self-attention') | setHeaderEffect('slam-graph') | setHeaderEffect('slam-graph-v2') | setHeaderEffect('physical-ai') | setHeaderEffect('gradient-flow') | setHeaderEffect('neural-pulse') | setHeaderEffect('robotic-arm')
  */
 (() => {
-  const HEADER_EFFECT = 'gnn-wave'; // 'gnn-wave' | 'self-attention' | 'physical-ai' | 'slam-graph' | 'slam-graph-v2' | 'gradient-flow' | 'neural-pulse' | 'robotic-arm'
+  const HEADER_EFFECT = 'physical-ai'; // 'gnn-wave' | 'self-attention' | 'physical-ai' | 'slam-graph' | 'slam-graph-v2' | 'gradient-flow' | 'neural-pulse' | 'robotic-arm'
 
   const PALETTES = {
     sun: {

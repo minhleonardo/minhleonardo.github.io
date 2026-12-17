@@ -135,7 +135,7 @@ I believe meaningful progress in robotics comes from combining rigorous foundati
 ### Item 1 (Selected)
 
 - **Title:** RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis
-- **Badge (above thumbnail):** `Under Review`
+- **Badge (above thumbnail):** `ICLR 2027`
 - **Thumbnail:** `./static/images/robogaze.png` (click → `https://robogaze-eval.github.io/`)
 - **Authors:** Minh-Loi Nguyen, Nghiem Tuong Diep, Hung Khang Nguyen, **Minh Le**, Doanh Le Thien, Hoang H. Tran, Dung Duy Le, Vu Duong, Daniel Sonntag, An Thai Le, Duy M. H. Nguyen, Ngo Anh Vien†, Tran Van Nhiem†.
 - **Links:**
@@ -145,11 +145,11 @@ I believe meaningful progress in robotics comes from combining rigorous foundati
 - **BibTeX:**
 
 ```bibtex
-@article{nguyen2026robogaze,
-  title   = {RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis},
-  author  = {Nguyen, Minh-Loi and Diep, Nghiem Tuong and Nguyen, Hung Khang and Le, Minh and others}, 
-  journal = {Under Review},
-  year    = {2026}
+@inproceedings{nguyen2027robogaze,
+  title     = {RoboGaze: Evaluating Robot World Models via Structured Vision-Language Analysis},
+  author    = {Nguyen, Minh-Loi and Diep, Nghiem Tuong and Nguyen, Hung Khang and Le, Minh and others},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
 
