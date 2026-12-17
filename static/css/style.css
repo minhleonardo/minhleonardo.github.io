@@ -159,6 +159,29 @@ img {
   border-color: var(--accent);
 }
 
+.walle-call-btn {
+  position: absolute;
+  top: 58px;
+  right: 24px;
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.walle-call-btn:hover,
+.walle-call-btn.is-active {
+  background-color: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
 .my-name-title {
   margin: 0 0 10px;
   font-family: var(--font-main);
@@ -672,9 +695,50 @@ img {
   margin-top: 6px;
 }
 
-.project-venue-badge {
-  display: block;
+.project-venue-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
+}
+
+.project-flag-box {
+  
+  /* BẬT / TẮT Ô CỜ & LOGO NHANH: đổi `flex` -> `none` để ẩn ô cờ, badge chữ sẽ tự giãn 100% như cũ, flag */
+  display: none;
+  flex: 0 0 auto;
+  width: 44px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(40, 67, 92, 0.14);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.project-flag-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-flag-box--icon {
+  background-color: #ffffff;
+  padding: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-flag-box--icon img {
+  object-fit: contain;
+}
+
+.project-venue-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
   background-color: #8c1515;
   color: var(--white);
   font-size: 0.84rem;
@@ -979,6 +1043,10 @@ img {
     right: 12px;
     padding: 4px 9px;
     font-size: 0.78rem;
+  }
+
+  .walle-call-btn {
+    display: none;
   }
 
   .my-name-title {
