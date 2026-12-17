@@ -106,7 +106,7 @@ I believe meaningful progress in robotics comes from combining rigorous foundati
 
 - **Dec 2026:**
   - Our paper [RoboGaze](https://robogaze-eval.github.io/) was accepted at **ICLR 2027** (San Francisco, USA).
-  - *Note:* My honor to work with and learn from many brilliant, inspired people.
+  Note: My first work at Vinrobotics, happy to work with many inspired people.
 - **Apr 2026:** Joined [VinRobotics](https://vinrobotics.net/vi) as a full-time **AI & Robotics Researcher**.
 - **Jan 2026:** Started an internship at [VinRobotics](https://vinrobotics.net/vi).
 - **Oct 2025:**
